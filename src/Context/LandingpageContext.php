@@ -10,6 +10,7 @@ use Behat\Step\Given;
 use Doctrine\ORM\EntityManagerInterface;
 use Elbformat\IbexaBehatBundle\State\State;
 use Elbformat\SymfonyBehatBundle\Context\AbstractDatabaseContext;
+use Elbformat\SymfonyBehatBundle\Helper\PropertyTypeExtractor;
 use Ibexa\Contracts\Core\Ibexa;
 use Ibexa\Contracts\Core\Repository\Repository;
 use Ibexa\Contracts\Core\Repository\Values\Content\Content;
@@ -39,13 +40,14 @@ class LandingpageContext extends AbstractDatabaseContext
 
     public function __construct(
         EntityManagerInterface $em,
+        PropertyTypeExtractor $propertyTypeExtractor,
         protected BlockDefinitionFactoryInterface $blockDefFactory,
         protected Repository $repo,
         protected State $state,
         protected int $minId,
         protected SerializerInterface $serializer,
     ) {
-        parent::__construct($em);
+        parent::__construct($em, $propertyTypeExtractor);
     }
 
     #[BeforeScenario]
