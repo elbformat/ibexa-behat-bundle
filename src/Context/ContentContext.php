@@ -14,6 +14,7 @@ use Elbformat\FieldHelperBundle\Registry\RegistryInterface;
 use Elbformat\IbexaBehatBundle\State\State;
 use Elbformat\SymfonyBehatBundle\Context\AbstractDatabaseContext;
 use Elbformat\SymfonyBehatBundle\Helper\ArrayDeepCompare;
+use Elbformat\SymfonyBehatBundle\Helper\PropertyTypeExtractor;
 use Elbformat\SymfonyBehatBundle\Helper\StringCompare;
 use Ibexa\Contracts\Core\Ibexa;
 use Ibexa\Contracts\Core\Repository\Exceptions\NotFoundException;
@@ -65,12 +66,13 @@ class ContentContext extends AbstractDatabaseContext
         protected Repository $repo,
         protected RegistryInterface $fieldHelperRegistry,
         EntityManagerInterface $em,
+        PropertyTypeExtractor $propertyTypeExtractor,
         protected Psr6CacheClearer $cache,
         protected int $minId,
         protected string $rootFolder,
         protected State $state,
     ) {
-        parent::__construct($em);
+        parent::__construct($em, $propertyTypeExtractor);
         $cacheDir = $kernel->getContainer()->getParameter('kernel.cache_dir');
         Assert::string($cacheDir);
         $this->cacheDir = $cacheDir;

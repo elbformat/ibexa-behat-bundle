@@ -1,5 +1,10 @@
 # Changelog
 
+## v2.3.0
+* Change: Requires elbformat/symfony-behat-bundle ^1.7.2, which works with webmozart/assert 1.x again
+* Change: Allows webmozart/assert ^2.3 besides ^1.12, as Ibexa 5.0.9+ requires 2.x
+* BC Break: `ContentContext`, `LandingpageContext` and `TrashContext` take a `PropertyTypeExtractor` after `$em`, as `AbstractDatabaseContext` requires it since symfony-behat-bundle 1.7.0. Subclasses with their own constructor must pass it on.
+
 ## v2.2.7
 * Feature: Add step for creating a new content object version
 

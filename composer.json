@@ -1,6 +1,6 @@
 {
   "name": "elbformat/ibexa-behat-bundle",
-  "version": "2.2.7",
+  "version": "2.3.0",
   "description": "Context and Helpers to integrate behat tests in your ibexa dxp installation.",
   "type": "symfony-bundle",
   "license": "MIT",
@@ -24,9 +24,9 @@
   "require": {
     "php": ">=8.3",
     "elbformat/field-helper-bundle": "^2.0",
-    "elbformat/symfony-behat-bundle": "^1.5",
+    "elbformat/symfony-behat-bundle": "^1.7.2",
     "ibexa/experience": "^4.6 | ^5.0",
-    "webmozart/assert": "^1.12"
+    "webmozart/assert": "^1.12 || ^2.3"
   },
   "require-dev": {
     "dvdoug/behat-code-coverage": "^5.2",

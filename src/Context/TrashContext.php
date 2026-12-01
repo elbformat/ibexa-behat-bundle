@@ -10,6 +10,7 @@ use Behat\Step\Then;
 use Doctrine\ORM\EntityManagerInterface;
 use Elbformat\IbexaBehatBundle\State\State;
 use Elbformat\SymfonyBehatBundle\Context\AbstractDatabaseContext;
+use Elbformat\SymfonyBehatBundle\Helper\PropertyTypeExtractor;
 use Ibexa\Contracts\Core\Ibexa;
 use Ibexa\Contracts\Core\Repository\Exceptions\NotFoundException;
 use Ibexa\Contracts\Core\Repository\Repository;
@@ -28,10 +29,11 @@ class TrashContext extends AbstractDatabaseContext
     public function __construct(
         protected Repository $repo,
         EntityManagerInterface $em,
+        PropertyTypeExtractor $propertyTypeExtractor,
         protected State $state,
         protected int $minId,
     ) {
-        parent::__construct($em);
+        parent::__construct($em, $propertyTypeExtractor);
     }
 
     #[BeforeScenario]
