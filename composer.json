@@ -26,7 +26,7 @@
     "elbformat/field-helper-bundle": "^2.0",
     "elbformat/symfony-behat-bundle": "^1.7.2",
     "ibexa/experience": "^4.6 | ^5.0",
-    "webmozart/assert": "^1.12"
+    "webmozart/assert": "^1.12 || ^2.3"
   },
   "require-dev": {
     "dvdoug/behat-code-coverage": "^5.2",
